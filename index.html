@@ -15,6 +15,7 @@
             padding: 20px;
             margin: 0;
             user-select: none;
+            overflow-x: hidden;
         }
         h1 { 
             margin-top: 0; 
@@ -37,7 +38,7 @@
             grid-template-rows: repeat(4, 74px); 
             gap: 10px; 
             margin-bottom: 15px;
-            touch-action: none; /* スマホでの誤スクロール防止 */
+            touch-action: none;
         }
         .grid-cell {
             width: 74px; 
@@ -46,7 +47,7 @@
             border-radius: 6px;
         }
         .grid-board {
-            touch-action: none; /* スクロールやピンチズームを無効化 */
+            touch-action: none;
         }
         
         /* タイル */
@@ -107,26 +108,26 @@
         }
         .btn-restart:hover { background-color: #dc2626; }
         
-        /* ステータス（1行に収まるようにリバランス） */
+        /* ステータス */
         .status-container { 
             display: flex; 
             gap: 8px; 
             margin-bottom: 20px; 
             width: 100%;
-            max-width: 346px; /* 盤面の幅に合わせる */
+            max-width: 346px;
             justify-content: space-between;
         }
         .status-box {
             font-size: 16px;
             font-weight: bold; 
             background: #fff;
-            padding: 6px 10px; /* 余白をコンパクトに */
+            padding: 6px 10px;
             border-radius: 12px; 
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             color: #0f172a; 
-            flex: 1; /* 均等な幅にする */
+            flex: 1;
             text-align: center;
-            white-space: nowrap; /* 改行防止 */
+            white-space: nowrap;
         }
         #time-box.hurry { color: #ef4444; background-color: #fee2e2; animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0.6; } }
@@ -206,6 +207,140 @@
             width: 100%; 
             box-sizing: border-box;
         }
+
+        /* スライド式スコアタイムパネル（濃いグレー＋白文字） */
+        .split-drawer {
+            position: fixed;
+            top: 24px;
+            right: 0;
+            display: flex;
+            align-items: flex-start;
+            z-index: 900;
+            transform: translateX(calc(100% - 36px));
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .split-drawer.open {
+            transform: translateX(0);
+        }
+
+        .split-tab {
+            width: 36px;
+            min-height: 132px;
+            background-color: #2d3138;
+            color: #f8fafc;
+            border: 1px solid #454b54;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 4px;
+            box-sizing: border-box;
+            box-shadow: -3px 3px 12px rgba(0, 0, 0, 0.25);
+            font-size: 12px;
+            font-weight: bold;
+            writing-mode: vertical-rl;
+            letter-spacing: 2px;
+            transition: background-color 0.15s ease;
+        }
+        .split-tab:hover {
+            background-color: #383d46;
+        }
+        .split-tab-arrow {
+            writing-mode: horizontal-tb;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .split-panel {
+            width: 270px;
+            max-width: calc(100vw - 44px);
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background-color: #23262b;
+            color: #f8fafc;
+            border: 1px solid #3c414a;
+            border-right: none;
+            border-radius: 0 0 0 12px;
+            padding: 16px;
+            box-sizing: border-box;
+            box-shadow: -6px 6px 20px rgba(0, 0, 0, 0.35);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .split-live-box {
+            background-color: #2d3138;
+            border: 1px solid #3f454f;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .split-live-label {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .split-live-time {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .split-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .split-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background-color: #2a2e35;
+            font-size: 13px;
+        }
+        .split-row.reached {
+            background-color: #323842;
+            border-left: 3px solid #38bdf8;
+        }
+        .split-time-val {
+            font-weight: bold;
+            color: #f8fafc;
+        }
+        .split-score-val {
+            color: #e2e8f0;
+            font-weight: bold;
+        }
+
+        .split-finish-box {
+            border-top: 1px solid #3f454f;
+            padding-top: 12px;
+        }
+        .split-finish-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+        .split-finish-time {
+            font-size: 19px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .split-finish-score {
+            font-size: 14px;
+            font-weight: bold;
+            color: #e2e8f0;
+        }
     </style>
 </head>
 <body>
@@ -246,6 +381,28 @@
         操作：矢印キー（↑ ↓ ← →）、WASDキー、または画面スワイプ<br>
     </div>
 
+    <!-- スライド式スコアタイムバー -->
+    <aside class="split-drawer" id="split-drawer" aria-label="スコア別タイム表示">
+        <button type="button" class="split-tab" id="split-tab" onclick="toggleSplitDrawer()" aria-expanded="false" aria-controls="split-panel">
+            <span class="split-tab-arrow" id="split-tab-arrow">◀</span>
+            <span>SCORE TIME</span>
+        </button>
+        <div class="split-panel" id="split-panel">
+            <div class="split-live-box">
+                <div class="split-live-label">ELAPSED TIME</div>
+                <div class="split-live-time" id="live-elapsed-val">00.00.00.00</div>
+            </div>
+
+            <div class="split-list" id="split-list"></div>
+
+            <div class="split-finish-box">
+                <div class="split-finish-title">FINISH TIME</div>
+                <div class="split-finish-time" id="finish-time-val">00.00.00.00</div>
+                <div class="split-finish-score">SCORE <span id="finish-score-val">0</span></div>
+            </div>
+        </div>
+    </aside>
+
     <script>
         const NUM_ROUTE = [1, 2, 3, 4, 5, 6];
         const ALPHA_ROUTE = [10, 11];
@@ -273,14 +430,144 @@
             11: { text: "B", color: "#facc15", textColor: "#fff" } 
         };
 
+        const BASE_MILESTONES = [1000, 3000, 5000, 10000, 50000, 100000];
+        const HUNDRED_K_STEP = 100000;
+        const ZERO_TIME_STR = "00.00.00.00";
+
         let board = Array.from({length: 4}, () => Array(4).fill(0));
         let score = 0;
-        let mergeCount = 0; // 合体回数のカウント変数
+        let mergeCount = 0;
         let timeLeft = 90;
         let timerInterval = null;
         let tileIdCounter = 0; 
         let gameActive = false;
         let timerStarted = false; 
+
+        // 経過時間計測用（時間/分/秒/100分の1秒）
+        let elapsedInterval = null;
+        let elapsedStartPerf = 0;
+        let accumulatedElapsedMs = 0;
+        let finalElapsedMs = 0;
+        let milestones = [];
+        let milestoneRecords = {};
+
+        function toggleSplitDrawer(forceState) {
+            const drawer = document.getElementById('split-drawer');
+            const tab = document.getElementById('split-tab');
+            const arrow = document.getElementById('split-tab-arrow');
+            const isOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+
+            drawer.classList.toggle('open', isOpen);
+            tab.setAttribute('aria-expanded', String(isOpen));
+            arrow.textContent = isOpen ? '▶' : '◀';
+        }
+
+        function formatElapsedTime(ms) {
+            const safeMs = Math.max(0, Math.floor(ms));
+            const centiseconds = Math.floor((safeMs % 1000) / 10);
+            const totalSeconds = Math.floor(safeMs / 1000);
+            const seconds = totalSeconds % 60;
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const minutes = totalMinutes % 60;
+            const hours = Math.floor(totalMinutes / 60);
+
+            const pad2 = (n) => String(n).padStart(2, '0');
+            return `${pad2(hours)}.${pad2(minutes)}.${pad2(seconds)}.${pad2(centiseconds)}`;
+        }
+
+        function getCurrentElapsedMs() {
+            if (!timerStarted) return 0;
+            if (gameActive) {
+                return accumulatedElapsedMs + (performance.now() - elapsedStartPerf);
+            }
+            return finalElapsedMs;
+        }
+
+        function resetMilestones() {
+            milestones = [...BASE_MILESTONES];
+            milestoneRecords = {};
+            renderMilestoneList();
+        }
+
+        function ensureNextHundredKMilestones(currentScore) {
+            let highest = milestones[milestones.length - 1];
+            while (currentScore >= highest) {
+                highest += HUNDRED_K_STEP;
+                milestones.push(highest);
+            }
+        }
+
+        function checkScoreMilestones(currentScore) {
+            ensureNextHundredKMilestones(currentScore);
+            const nowElapsed = getCurrentElapsedMs();
+            let updated = false;
+
+            for (const target of milestones) {
+                if (currentScore >= target && !milestoneRecords[target]) {
+                    milestoneRecords[target] = formatElapsedTime(nowElapsed);
+                    updated = true;
+                }
+            }
+
+            if (updated) {
+                renderMilestoneList();
+            }
+        }
+
+        function renderMilestoneList() {
+            const listEl = document.getElementById('split-list');
+            listEl.innerHTML = '';
+
+            milestones.forEach((target) => {
+                const recorded = milestoneRecords[target];
+                const row = document.createElement('div');
+                row.className = 'split-row' + (recorded ? ' reached' : '');
+
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'split-time-val';
+                timeSpan.textContent = recorded || ZERO_TIME_STR;
+
+                const scoreSpan = document.createElement('span');
+                scoreSpan.className = 'split-score-val';
+                scoreSpan.textContent = String(target);
+
+                row.appendChild(timeSpan);
+                row.appendChild(scoreSpan);
+                listEl.appendChild(row);
+            });
+        }
+
+        function updateLiveElapsedDisplay() {
+            const currentMs = getCurrentElapsedMs();
+            document.getElementById('live-elapsed-val').textContent = formatElapsedTime(currentMs);
+        }
+
+        function startElapsedTimer() {
+            clearInterval(elapsedInterval);
+            elapsedStartPerf = performance.now();
+            accumulatedElapsedMs = 0;
+            finalElapsedMs = 0;
+            updateLiveElapsedDisplay();
+
+            elapsedInterval = setInterval(() => {
+                if (!gameActive) return;
+                updateLiveElapsedDisplay();
+            }, 10);
+        }
+
+        function stopElapsedTimer() {
+            clearInterval(elapsedInterval);
+            elapsedInterval = null;
+            if (timerStarted) {
+                finalElapsedMs = accumulatedElapsedMs + (performance.now() - elapsedStartPerf);
+            } else {
+                finalElapsedMs = 0;
+            }
+            const formatted = formatElapsedTime(finalElapsedMs);
+            document.getElementById('live-elapsed-val').textContent = formatted;
+            document.getElementById('finish-time-val').textContent = formatted;
+            document.getElementById('finish-score-val').textContent = String(score);
+        }
 
         window.addEventListener('dragover', (e) => e.preventDefault());
         window.addEventListener('drop', (e) => e.preventDefault());
@@ -353,21 +640,29 @@
             if (tweetBtn) tweetBtn.remove();
 
             clearInterval(timerInterval);
+            clearInterval(elapsedInterval);
 
             document.getElementById('grid-board').querySelectorAll('.tile').forEach(el => el.remove());
             board = Array.from({length: 4}, () => Array(4).fill(0));
             score = 0;
-            mergeCount = 0; // リセット
+            mergeCount = 0;
             timeLeft = 90;
             tileIdCounter = 0;
             gameActive = true;
             timerStarted = false; 
+            accumulatedElapsedMs = 0;
+            finalElapsedMs = 0;
 
             document.getElementById('score-val').textContent = score;
             document.getElementById('merge-val').textContent = mergeCount;
             document.getElementById('time-val').textContent = timeLeft;
             document.getElementById('time-box').classList.remove('hurry');
             document.getElementById('game-overlay').style.display = 'none';
+
+            document.getElementById('live-elapsed-val').textContent = ZERO_TIME_STR;
+            document.getElementById('finish-time-val').textContent = ZERO_TIME_STR;
+            document.getElementById('finish-score-val').textContent = "0";
+            resetMilestones();
 
             addTileSpecific(1);
             addTileSpecific(1);
@@ -376,6 +671,8 @@
 
         function startTimer() {
             timerStarted = true;
+            startElapsedTimer();
+
             timerInterval = setInterval(() => {
                 if (!gameActive) return;
                 timeLeft--;
@@ -397,7 +694,6 @@
             let emptyCells = [];
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
-                    // isDeletedSpace（直前に消えたマス）を除外して出現候補を選ぶ
                     if (board[r][c] === 0) emptyCells.push({r, c});
                 }
             }
@@ -411,11 +707,11 @@
         function addTurnTile() {
             let rand = Math.random();
             if (rand < 0.85) {
-                addTileSpecific(1); //85%
+                addTileSpecific(1);
             } else if (rand < 0.95) {
-                addTileSpecific(2); //10%
+                addTileSpecific(2);
             } else {
-                addTileSpecific(10); //5%
+                addTileSpecific(10);
             }
         }
 
@@ -429,7 +725,6 @@
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
                     let tileData = board[r][c];
-                    // isDeletedSpace オブジェクトを描画しようとしないようにガード
                     if (tileData && !tileData.isDeletedSpace) {
                         let tileEl = existingTiles[tileData.id];
                         let targetTop = `${10 + r * 84}px`;
@@ -481,11 +776,11 @@
                     
                     let matchVal = result[i].val;
                     score += SCORE_MAP[matchVal];
-                    mergeCount++; // 合体をカウント
+                    mergeCount++;
 
                     if (matchVal === 6) {
                         timeLeft += 30; 
-                        result[i] = "DELETED"; // 一旦「削除フラグ」として残す（奥まで滑るのを防ぐため）
+                        result[i] = "DELETED";
                         result[i + 1] = 0;
                     } else if (matchVal === 11) {
                         result[i] = "DELETED";
@@ -498,7 +793,6 @@
                 }
             }
             result = result.filter(item => item !== 0);
-            // "DELETED" を一時的な見えない壁オブジェクトに変換
             result = result.map(item => item === "DELETED" ? { isDeletedSpace: true } : item);
             while (result.length < 4) result.push(0);
             return result;
@@ -506,7 +800,6 @@
 
         function move(direction) {
             if (!gameActive) return;
-            // 削除フラグを安全に無視して盤面の一致判定を行う
             let oldBoard = JSON.stringify(board.map(row => row.map(c => (c && c.val) ? c.val : 0)));
 
             for(let r=0; r<4; r++) {
@@ -543,11 +836,11 @@
                 if (!timerStarted) {
                     startTimer();
                 }
+
+                checkScoreMilestones(score);
                 
-                // 新しいタイルを追加（消滅直後の跡地は回避される）
                 addTurnTile(); 
                 
-                // タイル追加後、次のターンのために消滅跡地を通常の空きマス(0)に戻す
                 for(let r=0; r<4; r++) {
                     for(let c=0; c<4; c++) {
                         if (board[r][c] && board[r][c].isDeletedSpace) {
@@ -580,8 +873,11 @@
         }
 
         function endGame() {
+            if (!gameActive && !timerInterval && !elapsedInterval) return;
             gameActive = false;
             clearInterval(timerInterval);
+            timerInterval = null;
+            stopElapsedTimer();
 
             document.getElementById('game-overlay').style.display = 'flex';
             document.getElementById('game-overlay').style.zIndex = '10';
@@ -650,7 +946,6 @@
             let diffX = touchEndX - touchStartX;
             let diffY = touchEndY - touchStartY;
 
-            //タッチ感度 数字が小さいほど弱いタッチで反応
             const threshold = 15; 
 
             if (Math.abs(diffX) > Math.abs(diffY)) {
