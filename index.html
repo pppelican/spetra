@@ -216,7 +216,7 @@
             display: flex;
             align-items: flex-start;
             z-index: 900;
-            transform: translateX(calc(100% - 36px));
+            transform: translateX(calc(100% - 20px));
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .split-drawer.open {
@@ -224,8 +224,8 @@
         }
 
         .split-tab {
-            width: 36px;
-            min-height: 132px;
+            width: 20px;
+            min-height: 50px;
             background-color: #2d3138;
             color: #f8fafc;
             border: 1px solid #454b54;
@@ -236,14 +236,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 10px 4px;
+            gap: 4px;
+            padding: 6px 2px;
             box-sizing: border-box;
             box-shadow: -3px 3px 12px rgba(0, 0, 0, 0.25);
             font-size: 12px;
             font-weight: bold;
             writing-mode: vertical-rl;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             transition: background-color 0.15s ease;
         }
         .split-tab:hover {
@@ -385,7 +385,6 @@
     <aside class="split-drawer" id="split-drawer" aria-label="スコア別タイム表示">
         <button type="button" class="split-tab" id="split-tab" onclick="toggleSplitDrawer()" aria-expanded="false" aria-controls="split-panel">
             <span class="split-tab-arrow" id="split-tab-arrow">◀</span>
-            <span>SCORE TIME</span>
         </button>
         <div class="split-panel" id="split-panel">
             <div class="split-live-box">
